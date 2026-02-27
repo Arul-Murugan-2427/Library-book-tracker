@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LibraVault — Library Book Tracking System</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='28'>📚</text></svg>">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-links">
+    <span>📍 Main Campus, Building B, Floor 2</span>
+    <span>🕐 Mon–Sat · 8:00 AM – 8:00 PM</span>
+  </div>
+  <div class="topbar-right">
+    <span>📞 +1-800-LIB-READ</span>
+    <span>✉️ library@institution.edu</span>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-brand">
+    <div class="nav-logo">📚</div>
+    <div class="nav-brand-info">
+      <span class="nav-title">LibraVault</span>
+      <span class="nav-subtitle">Book Tracking System</span>
+    </div>
+  </div>
+
+  <div class="nav-center">
+    <a class="nav-link active" href="#hero" onclick="goTo('hero')"><span class="nl-icon">🏠</span>Home</a>
+    <a class="nav-link" href="#catalog" onclick="goTo('catalog')"><span class="nl-icon">📖</span>Catalog</a>
+    <a class="nav-link" href="#categories" onclick="goTo('categories')"><span class="nl-icon">🗂</span>Categories</a>
+    <a class="nav-link" href="#how" onclick="goTo('how')"><span class="nl-icon">ℹ️</span>Guide</a>
+    <a class="nav-link" href="#tracker" onclick="goTo('tracker')"><span class="nl-icon">🔍</span>My Books</a>
+    <a class="nav-link" href="#members-section" onclick="goTo('members-section')"><span class="nl-icon">🎓</span>Register</a>
+  </div>
+
+  <div class="nav-right">
+    <button class="btn-admin" id="navAdminBtn" onclick="openLoginModal()">🔐 Admin</button>
+  </div>
+  <button class="hamburger" id="hamburger" onclick="toggleDrawer()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE DRAWER -->
+<div class="mob-drawer" id="mobDrawer">
+  <div class="mob-drawer-head">
+    <div class="nav-brand">
+      <div class="nav-logo">📚</div>
+      <div class="nav-brand-info">
+        <span class="nav-title">LibraVault</span>
+        <span class="nav-subtitle">Library System</span>
+      </div>
+    </div>
+    <button class="mob-close" onclick="toggleDrawer()">✕</button>
+  </div>
+  <nav class="mob-links">
+    <a class="mob-link" onclick="goMob('hero')">🏠 Home</a>
+    <a class="mob-link" onclick="goMob('catalog')">📖 Book Catalog</a>
+    <a class="mob-link" onclick="goMob('categories')">🗂 Categories</a>
+    <a class="mob-link" onclick="goMob('how')">ℹ️ How It Works</a>
+    <a class="mob-link" onclick="goMob('tracker')">🔍 Track My Books</a>
+    <a class="mob-link" onclick="goMob('members-section')">🎓 Student Register</a>
+  </nav>
+  <div class="mob-footer">
+    <button class="mob-admin-btn" onclick="goMob(''); openLoginModal()">🔐 Admin Login</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     HERO
+══════════════════════════════════════════ -->
+<section id="hero" style="scroll-margin-top:68px">
+  <div class="hero">
+    <div class="hero-rule"></div>
+    <div class="hero-watermark">LIBRARY</div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-eyebrow">🏛 Academic Library · Est. 2024</div>
+        <h1>Discover, Track &amp;<br><em>Borrow</em> Books<br>With Ease</h1>
+        <p class="hero-desc">Your institution's complete digital library management platform. Search our entire collection, check real-time availability, submit borrow requests, and track your books — all in one place.</p>
+        <div class="hero-cta">
+          <button class="btn-cta-primary" onclick="goTo('catalog')">📖 Browse Catalog</button>
+          <button class="btn-cta-outline" onclick="goTo('how')">📋 How It Works</button>
+        </div>
+        <div class="hero-meta">
+          <div class="hero-meta-item">
+            <div class="hero-meta-num" id="hm-books">—</div>
+            <div class="hero-meta-label">Total Books</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-num" id="hm-avail">—</div>
+            <div class="hero-meta-label">Available Now</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-num" id="hm-borrows">—</div>
+            <div class="hero-meta-label">Active Borrows</div>
+          </div>
+          <div class="hero-meta-item">
+            <div class="hero-meta-num" id="hm-members">—</div>
+            <div class="hero-meta-label">Members</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="book-shelf">
+          <div class="shelf-header">
+            <span class="shelf-title">📚 Live Book Status</span>
+            <span class="shelf-dot"></span>
+          </div>
+          <div class="shelf-cards" id="heroShelfCards">
+            <div class="shelf-book">
+              <div class="shelf-spine" style="background:#1e3a52">📗</div>
+              <div class="shelf-info">
+                <div class="shelf-book-title">Introduction to Algorithms</div>
+                <div class="shelf-book-author">Thomas H. Cormen</div>
+              </div>
+              <span class="shelf-badge sb-green">✓ Available</span>
+            </div>
+            <div class="shelf-book">
+              <div class="shelf-spine" style="background:#5a1a1a">📕</div>
+              <div class="shelf-info">
+                <div class="shelf-book-title">Clean Code</div>
+                <div class="shelf-book-author">Robert C. Martin</div>
+              </div>
+              <span class="shelf-badge sb-red">✗ Checked Out</span>
+            </div>
+            <div class="shelf-book">
+              <div class="shelf-spine" style="background:#1a3a1a">📘</div>
+              <div class="shelf-info">
+                <div class="shelf-book-title">The Great Gatsby</div>
+                <div class="shelf-book-author">F. Scott Fitzgerald</div>
+              </div>
+              <span class="shelf-badge sb-green">✓ Available</span>
+            </div>
+            <div class="shelf-book">
+              <div class="shelf-spine" style="background:#3a2a0b">📙</div>
+              <div class="shelf-info">
+                <div class="shelf-book-title">Sapiens</div>
+                <div class="shelf-book-author">Yuval Noah Harari</div>
+              </div>
+              <span class="shelf-badge sb-warn">⚠ Low Stock</span>
+            </div>
+          </div>
+          <div class="shelf-floating">
+            <div class="sf-icon">📤</div>
+            <div class="sf-text">
+              <span>Books Borrowed Today</span>
+              <strong id="sf-count">—</strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="stats-strip">
+  <div class="stats-grid">
+    <div class="stat-cell">
+      <div class="stat-val" id="st-books">—</div>
+      <div class="stat-lbl">Books in Catalog</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="st-avail">—</div>
+      <div class="stat-lbl">Available Copies</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="st-borrows">—</div>
+      <div class="stat-lbl">Active Borrows</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="st-members">—</div>
+      <div class="stat-lbl">Registered Members</div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-val" id="st-cats">—</div>
+      <div class="stat-lbl">Categories</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CATEGORIES SECTION
+══════════════════════════════════════════ -->
+<section id="categories" class="page-section alt" style="scroll-margin-top:68px">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Browse by Subject</span>
+      <h2>Book Categories</h2>
+      <div class="sec-rule"></div>
+      <p>Explore our diverse collection spanning science, literature, technology, humanities, and more.</p>
+    </div>
+    <div class="cat-scroll" id="catPills">
+      <button class="cat-pill active" data-cat="" onclick="setCat(this,'')">🌐 All Books</button>
+    </div>
+    <div id="catCardsGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:1rem"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     BOOK CATALOG
+══════════════════════════════════════════ -->
+<section id="catalog" class="page-section" style="scroll-margin-top:68px">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Full Collection</span>
+      <h2>Book Catalog</h2>
+      <div class="sec-rule"></div>
+      <p>Browse, search, and request any book from our complete library collection.</p>
+    </div>
+
+    <!-- Search Row -->
+    <div class="search-row">
+      <div class="search-wrap">
+        <span class="search-ico">🔍</span>
+        <input class="search-input" id="srchQ" placeholder="Search title, author, ISBN, publisher…" oninput="filterCatalog()">
+      </div>
+      <select class="search-select" id="srchCat" onchange="filterCatalog()">
+        <option value="">All Categories</option>
+      </select>
+      <select class="search-select" id="srchAvail" onchange="filterCatalog()">
+        <option value="">All Availability</option>
+        <option value="yes">✅ Available Only</option>
+        <option value="no">⛔ Checked Out</option>
+      </select>
+      <select class="search-select" id="srchSort" onchange="filterCatalog()">
+        <option value="title">Sort: Title A–Z</option>
+        <option value="author">Sort: Author A–Z</option>
+        <option value="newest">Sort: Newest First</option>
+        <option value="avail">Sort: Most Available</option>
+      </select>
+      <div class="search-result-label" id="srchLabel">Loading…</div>
+    </div>
+
+    <div class="books-grid" id="booksGrid">
+      <div class="loading"><div class="spin"></div><p style="margin-top:1rem">Loading catalog…</p></div>
+    </div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     HOW IT WORKS
+══════════════════════════════════════════ -->
+<section id="how" class="page-section alt2" style="scroll-margin-top:68px">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Quick Guide</span>
+      <h2>How It Works</h2>
+      <div class="sec-rule"></div>
+      <p>Borrowing a book takes just a few minutes. Follow these simple steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card"><div class="step-num">01</div><h4>Search &amp; Discover</h4><p>Use our powerful search to find books by title, author, ISBN, or browse by subject category.</p><div class="step-bg-num">1</div></div>
+      <div class="step-card"><div class="step-num">02</div><h4>Check Availability</h4><p>View real-time copy availability, shelf location, and publisher details for any book in our catalog.</p><div class="step-bg-num">2</div></div>
+      <div class="step-card"><div class="step-num">03</div><h4>Submit a Request</h4><p>Fill in your student details, choose your borrow and return dates, and submit your request instantly.</p><div class="step-bg-num">3</div></div>
+      <div class="step-card"><div class="step-num">04</div><h4>Await Approval</h4><p>Our librarians review and approve borrow requests. You'll be notified when your book is ready.</p><div class="step-bg-num">4</div></div>
+      <div class="step-card"><div class="step-num">05</div><h4>Pick Up Your Book</h4><p>Visit the library with your student ID. Collect your book from the indicated shelf location.</p><div class="step-bg-num">5</div></div>
+      <div class="step-card"><div class="step-num">06</div><h4>Track &amp; Return</h4><p>Monitor your borrow status anytime using your Student ID. Return before the due date to avoid fines.</p><div class="step-bg-num">6</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     MY BOOKS TRACKER
+══════════════════════════════════════════ -->
+<section id="tracker" class="page-section alt" style="scroll-margin-top:68px">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Student Portal</span>
+      <h2>Track My Borrow Requests</h2>
+      <div class="sec-rule"></div>
+      <p>Enter your registered Student ID to view all your current and past borrow requests.</p>
+    </div>
+    <div class="tracker-card">
+      <div class="tracker-head">
+        <h3>🔍 Borrow History Lookup</h3>
+        <p>Your Student ID is required to view your request history</p>
+      </div>
+      <div class="tracker-body">
+        <div class="tracker-form">
+          <input class="tracker-input" id="trackerSid" placeholder="Enter your Student ID (e.g. STU-2024-001)" onkeydown="if(event.key==='Enter')trackLookup()">
+          <button class="btn-track" onclick="trackLookup()">🔍 Search</button>
+        </div>
+        <div id="trackerResult" style="margin-top:1.5rem;display:none">
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>#</th><th>Book Title</th><th>Author</th><th>Borrow Date</th><th>Due Date</th><th>Return Date</th><th>Status</th><th>Fine (₹)</th></tr></thead>
+              <tbody id="trackerTbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     STUDENT REGISTER
+══════════════════════════════════════════ -->
+<section id="members-section" class="page-section" style="scroll-margin-top:68px">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Student Registration</span>
+      <h2>Register as a Library Member</h2>
+      <div class="sec-rule"></div>
+      <p>Register your student details to access full library services and start borrowing books.</p>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start">
+      <div class="a-card">
+        <div class="a-card-head"><h3>🎓 New Member Registration</h3></div>
+        <div class="form-grid">
+          <div class="f-group">
+            <label class="f-label">Full Name <span>*</span></label>
+            <input class="f-control" id="reg-name" placeholder="Your full name">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Student ID <span>*</span></label>
+            <input class="f-control" id="reg-sid" placeholder="e.g. STU-2024-001">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Email Address <span>*</span></label>
+            <input class="f-control" id="reg-email" type="email" placeholder="you@institution.edu">
+          </div>
+          <div class="f-group">
+            <label class="f-label">Phone Number</label>
+            <input class="f-control" id="reg-phone" placeholder="+1-555-0100">
+          </div>
+          <div class="f-group full">
+            <label class="f-label">Department / Course <span>*</span></label>
+            <select class="f-control" id="reg-dept">
+              <option value="">Select Department…</option>
+              <option>Computer Science &amp; Engineering</option>
+              <option>Information Technology</option>
+              <option>Electrical Engineering</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Mathematics &amp; Statistics</option>
+              <option>Physics</option>
+              <option>Chemistry</option>
+              <option>Literature &amp; Languages</option>
+              <option>History &amp; Social Sciences</option>
+              <option>Business Administration</option>
+              <option>Law</option>
+              <option>Medicine</option>
+              <option>Arts &amp; Design</option>
+              <option>Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-actions">
+          <button class="btn-save" onclick="registerMember()">✅ Register Now</button>
+          <button class="btn-cancel-form" onclick="clearRegForm()">Clear</button>
+        </div>
+      </div>
+      <div>
+        <div class="a-card" style="margin-bottom:1.25rem">
+          <h3 style="font-size:1.05rem;color:var(--ink);margin-bottom:1rem">📋 Membership Benefits</h3>
+          <ul style="display:flex;flex-direction:column;gap:.75rem">
+            <li style="display:flex;gap:.65rem;font-size:.875rem;color:var(--muted)"><span>✅</span>Borrow up to 5 books simultaneously</li>
+            <li style="display:flex;gap:.65rem;font-size:.875rem;color:var(--muted)"><span>✅</span>14-day standard borrowing period</li>
+            <li style="display:flex;gap:.65rem;font-size:.875rem;color:var(--muted)"><span>✅</span>Access to all book categories</li>
+            <li style="display:flex;gap:.65rem;font-size:.875rem;color:var(--muted)"><span>✅</span>Online borrow request & tracking</li>
+            <li style="display:flex;gap:.65rem;font-size:.875rem;color:var(--muted)"><span>✅</span>Renewal & reservation privileges</li>
+            <li style="display:flex;gap:.65rem;font-size:.875rem;color:var(--muted)"><span>✅</span>Email notifications on approval</li>
+          </ul>
+        </div>
+        <div class="a-card" style="background:var(--gold-pale);border-color:rgba(184,134,11,.25)">
+          <h3 style="font-size:1rem;color:var(--gold);margin-bottom:.75rem">📌 Library Rules</h3>
+          <ul style="display:flex;flex-direction:column;gap:.5rem">
+            <li style="font-size:.84rem;color:var(--muted)">• Books must be returned by the due date</li>
+            <li style="font-size:.84rem;color:var(--muted)">• Late returns incur a ₹5/day fine</li>
+            <li style="font-size:.84rem;color:var(--muted)">• Damaged books are charged at cost</li>
+            <li style="font-size:.84rem;color:var(--muted)">• Food & beverages not allowed inside</li>
+            <li style="font-size:.84rem;color:var(--muted)">• Maintain silence in reading areas</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════
+     ADMIN PANEL
+══════════════════════════════════════════ -->
+<div id="adminPanel" class="admin-panel">
+  <div class="admin-bar">
+    <div class="admin-bar-inner">
+      <div class="admin-title">
+        <div>
+          <div style="display:flex;align-items:center;gap:.75rem">
+            <h2>⚙️ Admin Control Panel</h2>
+            <span class="admin-badge">ADMIN</span>
+          </div>
+          <p>Full system management · Books · Borrows · Members</p>
+        </div>
+      </div>
+      <div style="display:flex;gap:.75rem;align-items:center;flex-wrap:wrap">
+        <div class="admin-tabs">
+          <button class="a-tab active" onclick="aTab('dashboard')">📊 Dashboard</button>
+          <button class="a-tab" onclick="aTab('abooks')">📚 Books</button>
+          <button class="a-tab" onclick="aTab('aborrows')">📋 Borrows</button>
+          <button class="a-tab" onclick="aTab('amembers')">🎓 Members</button>
+        </div>
+        <button class="btn-logout" onclick="adminLogout()">🚪 Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="admin-body">
+    <div class="admin-body-inner">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="a-section active" id="tab-dashboard">
+        <div class="dash-grid" id="dashGrid"><!-- JS filled --></div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem">
+          <div class="a-card">
+            <div class="a-card-head"><h3>📊 Books by Category</h3></div>
+            <div class="cat-bar-list" id="catBarList"></div>
+          </div>
+          <div class="a-card">
+            <div class="a-card-head"><h3>🕐 Recent Activity</h3></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead><tr><th>Book</th><th>Student</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody id="recentTbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BOOKS ── -->
+      <div class="a-section" id="tab-abooks">
+        <!-- Add / Edit Form -->
+        <div class="a-card">
+          <div class="a-card-head">
+            <div>
+              <h3 id="bookFormH">➕ Add New Book</h3>
+              <p class="a-card-subtitle">Fill in all required fields to add a book to the catalog.</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="f-group">
+              <label class="f-label">Title <span>*</span></label>
+              <input class="f-control" id="bf-title" placeholder="e.g. Introduction to Algorithms">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Author <span>*</span></label>
+              <input class="f-control" id="bf-author" placeholder="e.g. Thomas H. Cormen">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Category <span>*</span></label>
+              <select class="f-control" id="bf-cat">
+                <option value="">Select…</option>
+                <option>Science &amp; Technology</option><option>Computer Science</option>
+                <option>Mathematics</option><option>Engineering</option>
+                <option>Literature &amp; Fiction</option><option>History &amp; Politics</option>
+                <option>Business &amp; Economics</option><option>Medicine &amp; Health</option>
+                <option>Arts &amp; Humanities</option><option>Philosophy</option>
+                <option>Law</option><option>Reference</option><option>Other</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label class="f-label">ISBN</label>
+              <input class="f-control" id="bf-isbn" placeholder="978-0-000-00000-0">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Publisher</label>
+              <input class="f-control" id="bf-publisher" placeholder="e.g. MIT Press">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Year</label>
+              <input class="f-control" id="bf-year" placeholder="e.g. 2023">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Pages</label>
+              <input class="f-control" id="bf-pages" placeholder="e.g. 352">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Total Copies <span>*</span></label>
+              <input class="f-control" id="bf-total" type="number" min="1" placeholder="e.g. 5">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Shelf / Location</label>
+              <input class="f-control" id="bf-shelf" placeholder="e.g. A-12, Floor 2">
+            </div>
+            <div class="f-group">
+              <label class="f-label">Cover Color</label>
+              <div class="color-preview">
+                <div class="color-swatch" id="colorSwatch" style="background:#1a3a5c"></div>
+                <div class="color-options" id="colorOpts"></div>
+              </div>
+              <input type="hidden" id="bf-color" value="#1a3a5c">
+            </div>
+            <div class="f-group full">
+              <label class="f-label">Description</label>
+              <textarea class="f-control" id="bf-desc" placeholder="Brief description of the book…"></textarea>
+            </div>
+            <div class="f-group" id="bf-avail-group" style="display:none">
+              <label class="f-label">Available Copies</label>
+              <input class="f-control" id="bf-avail" type="number" min="0">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-save" onclick="saveBook()">💾 Save Book</button>
+            <button class="btn-cancel-form" onclick="resetBookForm()">✕ Clear</button>
+          </div>
+          <input type="hidden" id="bf-id" value="">
+        </div>
+
+        <!-- Books Table -->
+        <div class="a-card">
+          <div class="a-card-head">
+            <div>
+              <h3>📚 All Books <span id="abookCount" style="font-weight:400;font-size:.9rem;color:var(--muted)"></span></h3>
+            </div>
+            <div style="display:flex;gap:.6rem">
+              <div style="position:relative">
+                <span style="position:absolute;left:.75rem;top:50%;transform:translateY(-50%);color:var(--muted-lt);pointer-events:none">🔍</span>
+                <input style="padding:.6rem 1rem .6rem 2.4rem;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:.875rem;background:var(--off-white);width:220px" id="abookQ" placeholder="Search books…" oninput="renderAdminBooks()">
+              </div>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Title &amp; Author</th><th>Category</th>
+                  <th>ISBN</th><th>Publisher</th><th>Year</th><th>Pages</th>
+                  <th>Shelf</th><th>Total</th><th>Avail</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminBooksTbody"><tr><td colspan="11" class="tbl-empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── BORROWS ── -->
+      <div class="a-section" id="tab-aborrows">
+        <div class="a-card">
+          <div class="a-card-head">
+            <div>
+              <h3>📋 Borrow Requests <span id="aborrowCount" style="font-weight:400;font-size:.9rem;color:var(--muted)"></span></h3>
+            </div>
+            <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+              <input style="padding:.6rem 1rem;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:.875rem;background:var(--off-white);min-width:190px" id="aborrowQ" placeholder="Search student/book…" oninput="renderAdminBorrows()">
+              <select style="padding:.6rem 1rem;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:.875rem;background:var(--off-white)" id="aborrowStatus" onchange="renderAdminBorrows()">
+                <option value="">All Statuses</option>
+                <option>pending</option><option>approved</option>
+                <option>returned</option><option>overdue</option><option>rejected</option>
+              </select>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Book</th><th>Student</th><th>Dept.</th>
+                  <th>Contact</th><th>Borrow Date</th><th>Due Date</th>
+                  <th>Return Date</th><th>Notes</th><th>Fine (₹)</th>
+                  <th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminBorrowsTbody"><tr><td colspan="12" class="tbl-empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── MEMBERS ── -->
+      <div class="a-section" id="tab-amembers">
+        <div class="a-card">
+          <div class="a-card-head">
+            <div>
+              <h3>🎓 Registered Members <span id="amemberCount" style="font-weight:400;font-size:.9rem;color:var(--muted)"></span></h3>
+            </div>
+            <div style="display:flex;gap:.6rem">
+              <input style="padding:.6rem 1rem;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:.875rem;background:var(--off-white);min-width:190px" id="amemberQ" placeholder="Search members…" oninput="renderAdminMembers()">
+              <select style="padding:.6rem 1rem;border:1.5px solid var(--border);border-radius:var(--r-sm);font-size:.875rem;background:var(--off-white)" id="amemberStatus" onchange="renderAdminMembers()">
+                <option value="">All Statuses</option>
+                <option>active</option><option>inactive</option>
+              </select>
+            </div>
+          </div>
+          <div class="tbl-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th><th>Member</th><th>Student ID</th>
+                  <th>Department</th><th>Email</th><th>Phone</th>
+                  <th>Join Date</th><th>Status</th><th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="adminMembersTbody"><tr><td colspan="9" class="tbl-empty">Loading…</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-body-inner -->
+  </div><!-- /admin-body -->
+</div><!-- /adminPanel -->
+
+<!-- ══════════════════════════════════════════
+     FOOTER
+══════════════════════════════════════════ -->
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div class="footer-brand-col">
+      <div class="nav-brand" style="margin-bottom:.75rem">
+        <div class="nav-logo">📚</div>
+        <div class="nav-brand-info">
+          <span class="nav-title">LibraVault</span>
+          <span class="nav-subtitle">Book Tracking System</span>
+        </div>
+      </div>
+      <p>A comprehensive digital library management platform built for academic institutions. Track, discover, and manage books with precision and elegance.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul class="footer-links">
+        <li><a onclick="goTo('hero')">🏠 Home</a></li>
+        <li><a onclick="goTo('catalog')">📖 Book Catalog</a></li>
+        <li><a onclick="goTo('categories')">🗂 Categories</a></li>
+        <li><a onclick="goTo('how')">ℹ️ How It Works</a></li>
+        <li><a onclick="goTo('tracker')">🔍 Track My Books</a></li>
+        <li><a onclick="goTo('members-section')">🎓 Student Register</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Categories</h4>
+      <ul class="footer-links" id="footerCats">
+        <li><a>Science &amp; Technology</a></li>
+        <li><a>Computer Science</a></li>
+        <li><a>Mathematics</a></li>
+        <li><a>Literature &amp; Fiction</a></li>
+        <li><a>History &amp; Politics</a></li>
+        <li><a>Business &amp; Economics</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact &amp; Hours</h4>
+      <div class="footer-contact-item"><span class="fci">📍</span>Main Campus, Building B<br>Floor 2, Room 201</div>
+      <div class="footer-contact-item"><span class="fci">📞</span>+1-800-LIB-READ</div>
+      <div class="footer-contact-item"><span class="fci">✉️</span>library@institution.edu</div>
+      <div class="footer-contact-item"><span class="fci">🕐</span>Mon–Friday: 8AM – 8PM<br>Saturday: 9AM – 5PM<br>Sunday: Closed</div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2024 <span class="footer-gold">LibraVault</span> — Library Book Tracking System. All rights reserved.</p>
+    <p>Designed for academic excellence 📚</p>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════════
+     MODALS
+══════════════════════════════════════════ -->
+
+<!-- Borrow Request Modal -->
+<div class="overlay" id="borrowOverlay">
+  <div class="modal modal-md">
+    <div class="modal-top">
+      <div>
+        <h3>📤 Borrow Request</h3>
+        <p id="borrowModalSub">Fill in your details to submit a borrow request</p>
+      </div>
+      <button class="modal-x" onclick="closeOverlay('borrowOverlay')">✕</button>
+    </div>
+    <div class="modal-scroll">
+      <div style="background:var(--gold-pale);border:1px solid rgba(184,134,11,.2);border-radius:var(--r-sm);padding:.85rem 1rem;margin-bottom:1.25rem;font-size:.85rem;color:var(--gold)">
+        ℹ️ Once approved by our librarians, your borrow period begins from the selected date. Ensure your Student ID is registered.
+      </div>
+      <div class="form-grid">
+        <div class="f-group">
+          <label class="f-label">Full Name <span>*</span></label>
+          <input class="f-control" id="b-name" placeholder="Your full name">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Student ID <span>*</span></label>
+          <input class="f-control" id="b-sid" placeholder="e.g. STU-2024-001">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Email <span>*</span></label>
+          <input class="f-control" id="b-email" type="email" placeholder="you@institution.edu">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Phone</label>
+          <input class="f-control" id="b-phone" placeholder="+1-555-0100">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Department</label>
+          <select class="f-control" id="b-dept">
+            <option value="">Select…</option>
+            <option>Computer Science &amp; Engineering</option>
+            <option>Information Technology</option>
+            <option>Electrical Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Mathematics &amp; Statistics</option>
+            <option>Physics</option><option>Chemistry</option>
+            <option>Literature &amp; Languages</option>
+            <option>Business Administration</option>
+            <option>Law</option><option>Medicine</option><option>Other</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Borrow Date <span>*</span></label>
+          <input class="f-control" id="b-bdate" type="date">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Return Date <span>*</span></label>
+          <input class="f-control" id="b-rdate" type="date">
+        </div>
+        <div class="f-group full">
+          <label class="f-label">Notes / Special Requests</label>
+          <textarea class="f-control" id="b-notes" placeholder="Any special requests or additional notes…" rows="2"></textarea>
+        </div>
+      </div>
+      <input type="hidden" id="b-bookId">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel-form" onclick="closeOverlay('borrowOverlay')">Cancel</button>
+      <button class="btn-save" onclick="submitBorrow()">📤 Submit Request</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Borrow Modal -->
+<div class="overlay" id="editBorrowOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-top">
+      <div><h3>✏️ Update Borrow Record</h3><p>Modify borrow details and status</p></div>
+      <button class="modal-x" onclick="closeOverlay('editBorrowOverlay')">✕</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="f-group">
+          <label class="f-label">Status</label>
+          <select class="f-control" id="eb-status">
+            <option value="pending">⏳ Pending</option>
+            <option value="approved">✅ Approved</option>
+            <option value="returned">↩️ Returned</option>
+            <option value="overdue">⚠️ Overdue</option>
+            <option value="rejected">❌ Rejected</option>
+          </select>
+        </div>
+        <div class="f-group">
+          <label class="f-label">Return Date (actual)</label>
+          <input class="f-control" id="eb-retdate" type="date">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Fine Amount (₹)</label>
+          <input class="f-control" id="eb-fine" type="number" min="0" step="0.5" placeholder="0">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Notes</label>
+          <textarea class="f-control" id="eb-notes" rows="2"></textarea>
+        </div>
+      </div>
+      <input type="hidden" id="eb-id">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel-form" onclick="closeOverlay('editBorrowOverlay')">Cancel</button>
+      <button class="btn-save btn-save-gold" onclick="saveEditBorrow()">💾 Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Member Modal -->
+<div class="overlay" id="editMemberOverlay">
+  <div class="modal modal-sm">
+    <div class="modal-top">
+      <div><h3>✏️ Edit Member</h3><p>Update member information</p></div>
+      <button class="modal-x" onclick="closeOverlay('editMemberOverlay')">✕</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="form-grid" style="grid-template-columns:1fr">
+        <div class="f-group">
+          <label class="f-label">Full Name <span>*</span></label>
+          <input class="f-control" id="em-name">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Email</label>
+          <input class="f-control" id="em-email" type="email">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Phone</label>
+          <input class="f-control" id="em-phone">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Department</label>
+          <input class="f-control" id="em-dept">
+        </div>
+        <div class="f-group">
+          <label class="f-label">Status</label>
+          <select class="f-control" id="em-status">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </div>
+      </div>
+      <input type="hidden" id="em-id">
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel-form" onclick="closeOverlay('editMemberOverlay')">Cancel</button>
+      <button class="btn-save" onclick="saveEditMember()">💾 Save Member</button>
+    </div>
+  </div>
+</div>
+
+<!-- Book Detail Modal -->
+<div class="overlay" id="bookDetailOverlay">
+  <div class="modal modal-md">
+    <div class="modal-top" id="bdModalTop">
+      <div><h3 id="bd-title">Book Details</h3><p id="bd-author"></p></div>
+      <button class="modal-x" onclick="closeOverlay('bookDetailOverlay')">✕</button>
+    </div>
+    <div class="modal-scroll">
+      <div id="bd-body"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-cancel-form" onclick="closeOverlay('bookDetailOverlay')">Close</button>
+      <button class="btn-save" id="bd-borrow-btn">📤 Borrow This Book</button>
+    </div>
+  </div>
+</div>
+
+<!-- Admin Login Modal -->
+<div class="overlay" id="loginOverlay">
+  <div class="login-card">
+    <div class="login-ico">🔐</div>
+    <h2>Admin Access</h2>
+    <p>Enter administrator credentials to access the control panel</p>
+    <div class="f-group" style="text-align:left;margin-bottom:.75rem">
+      <label class="f-label">Password</label>
+      <input class="f-control" id="loginPwd" type="password" placeholder="Enter admin password…" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <p class="err-msg" id="loginErr">❌ Incorrect password. Please try again.</p>
+    <button class="btn-save" style="width:100%;margin-top:.75rem;justify-content:center" onclick="doLogin()">🔓 Login</button>
+    <button class="btn-cancel-form" style="width:100%;margin-top:.5rem;text-align:center" onclick="closeOverlay('loginOverlay')">Cancel</button>
+    <div class="login-hint">💡 Demo password: <strong>admin@123</strong></div>
+  </div>
+</div>
+
+<!-- Confirm Dialog -->
+<div class="overlay" id="confirmOverlay">
+  <div class="confirm-box">
+    <div class="confirm-ico" id="conf-ico">🗑️</div>
+    <h4 id="conf-title">Confirm Delete</h4>
+    <p id="conf-msg">This action is permanent and cannot be undone.</p>
+    <div class="confirm-row">
+      <button class="btn-conf-cancel" onclick="closeOverlay('confirmOverlay')">Cancel</button>
+      <button class="btn-conf-ok" id="conf-ok-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Toast Container -->
+<div class="toast-wrap" id="toastWrap"></div>
+
+<!-- ══════════════════════════════════════════
+     JAVASCRIPT
+══════════════════════════════════════════ -->
+<script>
+/* ─── STATE ─── */
+let BOOKS    = [];
+let BORROWS  = [];
+let MEMBERS  = [];
+let IS_ADMIN = false;
+let activeTab = 'dashboard';
+let filterCat = '';
+let currentPage = 1;
+const PER_PAGE = 12;
+const ADMIN_PWD = 'admin@123';
+
+const CAT_META = {
+  'Science & Technology' : {icon:'🔬',color:'#0e4d6e'},
+  'Computer Science'     : {icon:'💻',color:'#1a3a5c'},
+  'Mathematics'          : {icon:'📐',color:'#2a1a4e'},
+  'Engineering'          : {icon:'⚙️',color:'#1f3a2a'},
+  'Literature & Fiction' : {icon:'📖',color:'#4a1a2a'},
+  'History & Politics'   : {icon:'🏛️',color:'#3a2a0b'},
+  'Business & Economics' : {icon:'📈',color:'#0b3a2a'},
+  'Medicine & Health'    : {icon:'🏥',color:'#1a0e3a'},
+  'Arts & Humanities'    : {icon:'🎨',color:'#4a1a3a'},
+  'Philosophy'           : {icon:'🧠',color:'#2a1a3a'},
+  'Law'                  : {icon:'⚖️',color:'#3a1a0b'},
+  'Reference'            : {icon:'📌',color:'#0b2a3a'},
+  'Other'                : {icon:'📦',color:'#2a2a2a'},
+};
+
+/* ─── API ─── */
+const api = async (u,m='GET',b=null)=>{
+  const r = await fetch(u,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):null});
+  return r.json();
+};
+
+/* ─── BOOT ─── */
+window.onload = async ()=>{
+  setDates();
+  buildColorPalette();
+  await refresh();
+};
+
+async function refresh(){
+  [BOOKS,BORROWS,MEMBERS] = await Promise.all([
+    api('/api/books'), api('/api/borrows'), api('/api/members')
+  ]);
+  updateHeroStats();
+  buildCatPills();
+  buildCatCards();
+  buildCatSelect();
+  filterCatalog();
+  if(IS_ADMIN){ renderAdminBooks();renderAdminBorrows();renderAdminMembers();renderDash(); }
+}
+
+/* ─── STATS ─── */
+function updateHeroStats(){
+  const total  = BOOKS.length;
+  const avail  = BOOKS.reduce((s,b)=>s+b.available,0);
+  const active = BORROWS.filter(b=>!['returned','rejected'].includes(b.status)).length;
+  const mems   = MEMBERS.length;
+  const cats   = new Set(BOOKS.map(b=>b.category).filter(Boolean)).size;
+  const today  = new Date().toISOString().slice(0,10);
+  const todayB = BORROWS.filter(b=>b.borrow_date===today).length;
+
+  ['hm-books','st-books'].forEach(i=>{ const e=document.getElementById(i); if(e)e.textContent=total; });
+  ['hm-avail','st-avail'].forEach(i=>{ const e=document.getElementById(i); if(e)e.textContent=avail; });
+  ['hm-borrows','st-borrows'].forEach(i=>{ const e=document.getElementById(i); if(e)e.textContent=active; });
+  ['hm-members','st-members'].forEach(i=>{ const e=document.getElementById(i); if(e)e.textContent=mems; });
+  const sc=document.getElementById('st-cats'); if(sc)sc.textContent=cats;
+  const sf=document.getElementById('sf-count'); if(sf)sf.textContent=todayB||0;
+}
+
+/* ─── CATEGORIES ─── */
+function buildCatPills(){
+  const cats = [...new Set(BOOKS.map(b=>b.category).filter(Boolean))].sort();
+  const pills = document.getElementById('catPills');
+  pills.innerHTML = `<button class="cat-pill${filterCat===''?' active':''}" data-cat="" onclick="setCat(this,'')">🌐 All Books <small style="opacity:.6">(${BOOKS.length})</small></button>`;
+  cats.forEach(c=>{
+    const m = CAT_META[c]||{icon:'📚'};
+    const cnt = BOOKS.filter(b=>b.category===c).length;
+    pills.innerHTML+=`<button class="cat-pill${filterCat===c?' active':''}" data-cat="${c}" onclick="setCat(this,'${c}')">${m.icon} ${c} <small style="opacity:.6">(${cnt})</small></button>`;
+  });
+}
+
+function buildCatCards(){
+  const cats = [...new Set(BOOKS.map(b=>b.category).filter(Boolean))].sort();
+  const g = document.getElementById('catCardsGrid');
+  if(!cats.length){ g.innerHTML='<p style="color:var(--muted-lt);font-size:.9rem">No categories yet.</p>'; return; }
+  g.innerHTML = cats.map(c=>{
+    const m   = CAT_META[c]||{icon:'📚',color:'#1a3a5c'};
+    const cnt = BOOKS.filter(b=>b.category===c).length;
+    const av  = BOOKS.filter(b=>b.category===c&&b.available>0).length;
+    return `<div onclick="setCatGo('${c}')" style="background:var(--white);border:1px solid var(--border);border-radius:var(--r-lg);padding:1.5rem 1.25rem;cursor:pointer;transition:var(--t);text-align:center;box-shadow:var(--shadow-xs)" onmouseenter="this.style.boxShadow='var(--shadow-md)';this.style.transform='translateY(-3px)'" onmouseleave="this.style.boxShadow='var(--shadow-xs)';this.style.transform='none'">
+      <div style="font-size:2rem;margin-bottom:.75rem">${m.icon}</div>
+      <div style="font-weight:700;color:var(--ink);font-size:.95rem;margin-bottom:.35rem">${c}</div>
+      <div style="font-size:.8rem;color:var(--muted)">${cnt} book${cnt!==1?'s':''}</div>
+      <div style="font-size:.75rem;color:var(--success);margin-top:.2rem">${av} available</div>
+    </div>`;
+  }).join('');
+}
+
+function buildCatSelect(){
+  const cats = [...new Set(BOOKS.map(b=>b.category).filter(Boolean))].sort();
+  const sel  = document.getElementById('srchCat');
+  sel.innerHTML = '<option value="">All Categories</option>';
+  cats.forEach(c=>sel.innerHTML+=`<option value="${c}">${c}</option>`);
+}
+
+function setCat(el, cat){
+  filterCat=cat;
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.toggle('active', p.dataset.cat===cat));
+  document.getElementById('srchCat').value=cat;
+  currentPage=1;
+  filterCatalog();
+}
+function setCatGo(cat){ setCat(null,cat); document.querySelectorAll('.cat-pill').forEach(p=>p.classList.toggle('active',p.dataset.cat===cat)); goTo('catalog'); }
+
+/* ─── CATALOG ─── */
+function filterCatalog(){
+  const q    = (document.getElementById('srchQ').value||'').toLowerCase();
+  const cat  = document.getElementById('srchCat').value;
+  const av   = document.getElementById('srchAvail').value;
+  const sort = document.getElementById('srchSort').value;
+  if(cat!==filterCat){ filterCat=cat; document.querySelectorAll('.cat-pill').forEach(p=>p.classList.toggle('active',p.dataset.cat===cat)); }
+
+  let list = BOOKS.filter(b=>{
+    const mq = !q||(b.title||'').toLowerCase().includes(q)||(b.author||'').toLowerCase().includes(q)||(b.isbn||'').toLowerCase().includes(q)||(b.publisher||'').toLowerCase().includes(q);
+    const mc = !cat||b.category===cat;
+    const ma = !av||(av==='yes'?b.available>0:b.available===0);
+    return mq&&mc&&ma;
+  });
+
+  list.sort((a,b)=>{
+    if(sort==='author')  return (a.author||'').localeCompare(b.author||'');
+    if(sort==='newest')  return parseInt(b.year||0)-parseInt(a.year||0);
+    if(sort==='avail')   return b.available-a.available;
+    return (a.title||'').localeCompare(b.title||'');
+  });
+
+  const total = list.length;
+  const pages = Math.ceil(total/PER_PAGE)||1;
+  if(currentPage>pages) currentPage=1;
+  const pageList = list.slice((currentPage-1)*PER_PAGE, currentPage*PER_PAGE);
+
+  document.getElementById('srchLabel').textContent = `${total} book${total!==1?'s':''} found`;
+  renderBooks(pageList);
+  renderPagination(pages, list);
+}
+
+function renderBooks(list){
+  const grid = document.getElementById('booksGrid');
+  if(!list.length){
+    grid.innerHTML=`<div class="empty-state"><div class="empty-ico">📭</div><h3>No Books Found</h3><p>Try adjusting your search filters or browse all categories.</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(b=>{
+    const meta = CAT_META[b.category]||{icon:'📚',color:'#1a3a5c'};
+    const dotC = b.available>2?'dot-ok':b.available>0?'dot-low':'dot-no';
+    const avTx = b.available>0?`${b.available}/${b.total} available`:'Not Available';
+    const avColor = b.available>2?'var(--success)':b.available>0?'var(--warn)':'var(--danger)';
+    return `<div class="book-card">
+      <div class="book-cover" style="background:${b.cover_color||meta.color}">
+        <div class="book-cover-texture"></div>
+        <div class="book-cover-stripe"></div>
+        <span class="book-cover-ico">${meta.icon}</span>
+        <span class="book-cat-tag">${b.category||'General'}</span>
+      </div>
+      <div class="book-body">
+        <div class="book-title-text">${b.title}</div>
+        <div class="book-author-text">✍️ ${b.author}</div>
+        <div class="book-chips">
+          ${b.year?`<span class="chip">📅 ${b.year}</span>`:''}
+          ${b.pages?`<span class="chip">📄 ${b.pages}p</span>`:''}
+          ${b.shelf?`<span class="chip">📍 ${b.shelf}</span>`:''}
+          ${b.isbn?`<span class="chip">🔢 ${b.isbn}</span>`:''}
+        </div>
+        ${b.description?`<div class="book-desc-text">${b.description}</div>`:''}
+        <div class="book-footer">
+          <div>
+            <div class="avail-row">
+              <span class="avail-dot ${dotC}"></span>
+              <span class="avail-text" style="color:${avColor}">${avTx}</span>
+            </div>
+            ${b.publisher?`<div class="avail-sub">🏢 ${b.publisher}</div>`:''}
+          </div>
+          <div style="display:flex;gap:.4rem">
+            <button class="act-btn act-view" onclick="openBookDetail(${b.id})" title="View Details">👁</button>
+            <button class="btn-borrow-card" ${b.available<=0?'disabled':''} onclick="openBorrowModal(${b.id},'${escQ(b.title)}')">
+              ${b.available>0?'📤 Borrow':'📭 Out'}
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderPagination(pages, fullList){
+  const pg = document.getElementById('pagination');
+  if(pages<=1){ pg.innerHTML=''; return; }
+  let html = `<button class="pg-btn" ${currentPage===1?'disabled':''} onclick="changePage(${currentPage-1})">← Prev</button>`;
+  for(let i=1;i<=pages;i++){
+    if(i===1||i===pages||Math.abs(i-currentPage)<=1){
+      html+=`<button class="pg-btn${i===currentPage?' active':''}" onclick="changePage(${i})">${i}</button>`;
+    } else if(Math.abs(i-currentPage)===2){
+      html+='<span style="padding:.45rem .4rem;color:var(--muted)">…</span>';
+    }
+  }
+  html+=`<button class="pg-btn" ${currentPage===pages?'disabled':''} onclick="changePage(${currentPage+1})">Next →</button>`;
+  pg.innerHTML=html;
+}
+function changePage(p){ currentPage=p; filterCatalog(); goTo('catalog'); }
+
+/* ─── BOOK DETAIL MODAL ─── */
+function openBookDetail(id){
+  const b = BOOKS.find(x=>x.id===id);
+  if(!b)return;
+  const meta = CAT_META[b.category]||{icon:'📚',color:'#1a3a5c'};
+  document.getElementById('bdModalTop').style.background=b.cover_color||meta.color;
+  document.getElementById('bd-title').textContent=b.title;
+  document.getElementById('bd-author').textContent=b.author;
+  const avColor=b.available>2?'#22c55e':b.available>0?'#f59e0b':'#ef4444';
+  document.getElementById('bd-body').innerHTML=`
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+      <div class="a-card" style="margin:0;padding:1rem">
+        <div style="font-size:.73rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">Availability</div>
+        <div style="font-size:1.75rem;font-weight:700;color:${avColor};font-family:'Cormorant Garamond',serif">${b.available}</div>
+        <div style="font-size:.83rem;color:var(--muted)">of ${b.total} copies</div>
+      </div>
+      <div class="a-card" style="margin:0;padding:1rem">
+        <div style="font-size:.73rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:.5rem">Location</div>
+        <div style="font-size:1rem;font-weight:700;color:var(--ink)">${b.shelf||'—'}</div>
+        <div style="font-size:.83rem;color:var(--muted)">Shelf / Floor</div>
+      </div>
+    </div>
+    <table style="width:100%;font-size:.875rem;border-collapse:collapse">
+      ${row('Category', (meta.icon+' '+(b.category||'—')))}
+      ${row('ISBN', b.isbn||'—')}
+      ${row('Publisher', b.publisher||'—')}
+      ${row('Year', b.year||'—')}
+      ${row('Pages', b.pages||'—')}
+    </table>
+    ${b.description?`<div style="margin-top:1rem;padding:1rem;background:var(--off-white);border-radius:var(--r-sm);font-size:.875rem;color:var(--muted);line-height:1.75">${b.description}</div>`:''}
+  `;
+  const bb=document.getElementById('bd-borrow-btn');
+  if(b.available>0){ bb.disabled=false; bb.textContent='📤 Borrow This Book'; bb.onclick=()=>{ closeOverlay('bookDetailOverlay'); openBorrowModal(b.id,b.title); }; }
+  else { bb.disabled=true; bb.textContent='📭 Not Available'; }
+  openOverlay('bookDetailOverlay');
+}
+function row(k,v){ return `<tr style="border-bottom:1px solid var(--border)"><td style="padding:.65rem .5rem;color:var(--muted);font-weight:600;font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;width:130px">${k}</td><td style="padding:.65rem .5rem;color:var(--ink);font-weight:500">${v}</td></tr>`; }
+
+/* ─── BORROW MODAL ─── */
+function openBorrowModal(bookId, title){
+  document.getElementById('b-bookId').value=bookId;
+  document.getElementById('borrowModalSub').textContent=`📚 ${title}`;
+  ['b-name','b-sid','b-email','b-phone','b-notes'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('b-dept').value='';
+  setDates();
+  openOverlay('borrowOverlay');
+}
+
+async function submitBorrow(){
+  const name=val('b-name'),sid=val('b-sid'),email=val('b-email'),bdate=val('b-bdate'),rdate=val('b-rdate'),bid=val('b-bookId');
+  if(!name||!sid||!email||!bdate||!rdate){ toast('Fill in all required fields.','err'); return; }
+  if(new Date(rdate)<=new Date(bdate)){ toast('Return date must be after borrow date.','err'); return; }
+  const r=await api('/api/borrows','POST',{book_id:parseInt(bid),student_name:name,student_id:sid,email,phone:val('b-phone'),department:val('b-dept'),borrow_date:bdate,due_date:rdate,notes:val('b-notes')});
+  if(r.ok){ closeOverlay('borrowOverlay'); toast('✅ Borrow request submitted successfully!','ok'); await refresh(); }
+  else toast('Failed to submit. Please try again.','err');
+}
+
+/* ─── TRACKER ─── */
+async function trackLookup(){
+  const sid=(document.getElementById('trackerSid').value||'').trim();
+  if(!sid){ toast('Please enter your Student ID.','err'); return; }
+  await refresh();
+  const list=BORROWS.filter(b=>b.student_id===sid);
+  const res=document.getElementById('trackerResult');
+  const tbody=document.getElementById('trackerTbody');
+  if(!list.length){ res.style.display='none'; toast(`No records found for Student ID: ${sid}`,'info'); return; }
+  tbody.innerHTML=list.map((b,i)=>`<tr>
+    <td>${i+1}</td>
+    <td class="td-primary">${b.book_title||'—'}</td>
+    <td>${b.book_author||'—'}</td>
+    <td>${b.borrow_date}</td>
+    <td>${b.due_date}</td>
+    <td>${b.return_date||'—'}</td>
+    <td><span class="badge badge-${b.status}">${b.status}</span></td>
+    <td>${b.fine>0?`<span style="color:var(--danger);font-weight:700">₹${b.fine}</span>`:'<span style="color:var(--success)">₹0</span>'}</td>
+  </tr>`).join('');
+  res.style.display='block';
+}
+
+/* ─── MEMBER REGISTER ─── */
+async function registerMember(){
+  const name=val('reg-name'),sid=val('reg-sid'),email=val('reg-email'),dept=val('reg-dept');
+  if(!name||!sid||!email||!dept){ toast('Please fill in all required fields.','err'); return; }
+  const today=new Date().toISOString().slice(0,10);
+  const r=await api('/api/members','POST',{name,student_id:sid,email,phone:val('reg-phone'),department:dept,join_date:today,status:'active'});
+  if(r.ok){ toast('🎓 Registration successful! Welcome to the library.','ok'); clearRegForm(); await refresh(); }
+  else toast('Registration failed. Student ID may already exist.','err');
+}
+function clearRegForm(){ ['reg-name','reg-sid','reg-email','reg-phone'].forEach(i=>document.getElementById(i).value=''); document.getElementById('reg-dept').value=''; }
+
+/* ─── ADMIN AUTH ─── */
+function openLoginModal(){ openOverlay('loginOverlay'); setTimeout(()=>document.getElementById('loginPwd').focus(),100); }
+function doLogin(){
+  const pwd=document.getElementById('loginPwd').value;
+  if(pwd===ADMIN_PWD){
+    IS_ADMIN=true;
+    closeOverlay('loginOverlay');
+    document.getElementById('loginPwd').value='';
+    document.getElementById('loginErr').style.display='none';
+    document.getElementById('adminPanel').classList.add('show');
+    const btn=document.getElementById('navAdminBtn');
+    btn.textContent='⚙️ Admin Panel'; btn.classList.add('is-admin');
+    btn.onclick=()=>goTo('adminPanel');
+    renderAdminBooks(); renderAdminBorrows(); renderAdminMembers(); renderDash();
+    toast('👋 Welcome, Administrator!','ok');
+    goTo('adminPanel');
+  } else {
+    document.getElementById('loginErr').style.display='block';
+    document.getElementById('loginPwd').value='';
+  }
+}
+function adminLogout(){
+  IS_ADMIN=false;
+  document.getElementById('adminPanel').classList.remove('show');
+  const btn=document.getElementById('navAdminBtn');
+  btn.textContent='🔐 Admin'; btn.classList.remove('is-admin');
+  btn.onclick=openLoginModal;
+  toast('Logged out of admin panel.','info');
+  goTo('hero');
+}
+
+/* ─── ADMIN TABS ─── */
+function aTab(name){
+  activeTab=name;
+  document.querySelectorAll('.a-tab').forEach((t,i)=>{
+    t.classList.toggle('active',['dashboard','abooks','aborrows','amembers'][i]===name);
+  });
+  document.querySelectorAll('.a-section').forEach(s=>s.classList.remove('active'));
+  document.getElementById('tab-'+name).classList.add('active');
+  if(name==='dashboard') renderDash();
+}
+
+/* ─── DASHBOARD ─── */
+function renderDash(){
+  const total   = BOOKS.length;
+  const avail   = BOOKS.reduce((s,b)=>s+b.available,0);
+  const pend    = BORROWS.filter(b=>b.status==='pending').length;
+  const appr    = BORROWS.filter(b=>b.status==='approved').length;
+  const ret     = BORROWS.filter(b=>b.status==='returned').length;
+  const over    = BORROWS.filter(b=>b.status==='overdue').length;
+  const rej     = BORROWS.filter(b=>b.status==='rejected').length;
+  const fines   = BORROWS.reduce((s,b)=>s+(b.fine||0),0);
+  const mems    = MEMBERS.length;
+  const actMems = MEMBERS.filter(m=>m.status==='active').length;
+
+  const cards=[
+    {cls:'dc-ink',  ico:'📚',val:total,      lbl:'Total Books',       sub:`${avail} available`},
+    {cls:'dc-ok',   ico:'✅',val:avail,      lbl:'Available Copies',  sub:`${total-avail} checked out`},
+    {cls:'dc-warn', ico:'⏳',val:pend,       lbl:'Pending Requests',  sub:'Awaiting review'},
+    {cls:'dc-gold', ico:'📋',val:appr,       lbl:'Active Borrows',    sub:'Currently out'},
+    {cls:'dc-info', ico:'↩️',val:ret,        lbl:'Books Returned',    sub:'All time'},
+    {cls:'dc-danger',ico:'⚠️',val:over,      lbl:'Overdue Books',     sub:'Needs attention'},
+    {cls:'dc-ok',   ico:'🎓',val:actMems,    lbl:'Active Members',    sub:`${mems} total registered`},
+    {cls:'dc-gold', ico:'💰',val:`₹${fines}`,lbl:'Total Fines',       sub:'Collected from borrows'},
+  ];
+
+  document.getElementById('dashGrid').innerHTML=cards.map(c=>`
+    <div class="dash-card ${c.cls}">
+      <div class="dash-ico">${c.ico}</div>
+      <div class="dash-val">${c.val}</div>
+      <div class="dash-label">${c.lbl}</div>
+      <div class="dash-sub">${c.sub}</div>
+    </div>`).join('');
+
+  // Category bar
+  const cats={};
+  BOOKS.forEach(b=>{ if(b.category) cats[b.category]=(cats[b.category]||0)+1; });
+  const maxC=Math.max(...Object.values(cats),1);
+  document.getElementById('catBarList').innerHTML=Object.entries(cats).sort((a,b)=>b[1]-a[1]).map(([c,n])=>{
+    const m=CAT_META[c]||{icon:'📚'};
+    return `<div class="cat-bar-row">
+      <div class="cat-bar-name">${m.icon} ${c}</div>
+      <div class="cat-bar-track"><div class="cat-bar-fill" style="width:${(n/maxC*100).toFixed(1)}%"></div></div>
+      <div class="cat-bar-cnt">${n}</div>
+    </div>`;
+  }).join('');
+
+  // Recent
+  document.getElementById('recentTbody').innerHTML=[...BORROWS].reverse().slice(0,8).map(b=>`<tr>
+    <td class="td-primary" style="max-width:140px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${b.book_title||'—'}</td>
+    <td>${b.student_name}<br><small style="color:var(--muted-lt)">${b.student_id}</small></td>
+    <td style="font-size:.8rem">${b.borrow_date}</td>
+    <td><span class="badge badge-${b.status}">${b.status}</span></td>
+  </tr>`).join('');
+}
+
+/* ─── ADMIN BOOKS ─── */
+function renderAdminBooks(){
+  const q=(document.getElementById('abookQ')?.value||'').toLowerCase();
+  const list=BOOKS.filter(b=>!q||(b.title||'').toLowerCase().includes(q)||(b.author||'').toLowerCase().includes(q)||(b.isbn||'').toLowerCase().includes(q));
+  document.getElementById('abookCount').textContent=`(${list.length} books)`;
+  const meta=CAT_META;
+  document.getElementById('adminBooksTbody').innerHTML=list.length?list.map((b,i)=>`<tr>
+    <td>${i+1}</td>
+    <td>
+      <div style="display:flex;align-items:center;gap:.65rem">
+        <div style="width:32px;height:42px;border-radius:5px;background:${b.cover_color||'#1a3a5c'};display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0;box-shadow:inset -2px 0 4px rgba(0,0,0,.15)">${(meta[b.category]||{icon:'📚'}).icon}</div>
+        <div><div class="td-primary">${b.title}</div><div style="font-size:.78rem;color:var(--muted)">${b.author}</div></div>
+      </div>
+    </td>
+    <td><span class="chip">${b.category||'—'}</span></td>
+    <td><span class="td-mono">${b.isbn||'—'}</span></td>
+    <td style="font-size:.82rem">${b.publisher||'—'}</td>
+    <td>${b.year||'—'}</td>
+    <td>${b.pages||'—'}</td>
+    <td>${b.shelf||'—'}</td>
+    <td style="text-align:center;font-weight:700">${b.total}</td>
+    <td style="text-align:center"><span class="badge ${b.available>0?'badge-approved':'badge-overdue'}">${b.available}</span></td>
+    <td class="td-actions">
+      <button class="act-btn act-edit" onclick="editBook(${b.id})">✏️ Edit</button>
+      <button class="act-btn act-del" onclick="confirmDel('book',${b.id},'${escQ(b.title)}')">🗑️ Del</button>
+    </td>
+  </tr>`).join(''):`<tr><td colspan="11" class="tbl-empty">No books found.</td></tr>`;
+}
+
+/* ─── BOOK FORM ─── */
+function buildColorPalette(){
+  const colors=['#0f1f2e','#1a3a5c','#1a3a1a','#3a1a1a','#2a1a4e','#3a2a0b','#1f3a2a','#4a1a2a','#0e4d6e','#1a0e3a','#2a1a3a','#3a1a0b'];
+  const opts=document.getElementById('colorOpts');
+  if(!opts)return;
+  opts.innerHTML=colors.map(c=>`<div class="color-opt${c==='#1a3a5c'?' sel':''}" style="background:${c}" onclick="pickColor('${c}',this)" title="${c}"></div>`).join('');
+}
+function pickColor(c,el){
+  document.getElementById('bf-color').value=c;
+  document.getElementById('colorSwatch').style.background=c;
+  document.querySelectorAll('.color-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel');
+}
+
+async function saveBook(){
+  const title=val('bf-title'),author=val('bf-author'),cat=val('bf-cat'),total=parseInt(val('bf-total'));
+  const editId=val('bf-id');
+  if(!title||!author||!cat||!total){ toast('Fill in all required fields (Title, Author, Category, Total Copies).','err'); return; }
+  const body={title,author,category:cat,isbn:val('bf-isbn'),publisher:val('bf-publisher'),year:val('bf-year'),pages:val('bf-pages'),total,shelf:val('bf-shelf'),description:val('bf-desc'),cover_color:val('bf-color')};
+  let r;
+  if(editId){
+    body.available=parseInt(val('bf-avail'))||0;
+    r=await api(`/api/books/${editId}`,'PUT',body);
+  } else {
+    r=await api('/api/books','POST',body);
+  }
+  if(r.ok){ toast(editId?'✅ Book updated!':'✅ Book added to catalog!','ok'); resetBookForm(); await refresh(); renderAdminBooks(); }
+  else toast('Failed to save book.','err');
+}
+
+function editBook(id){
+  const b=BOOKS.find(x=>x.id===id);
+  if(!b)return;
+  document.getElementById('bookFormH').textContent='✏️ Edit Book';
+  document.getElementById('bf-id').value=b.id;
+  document.getElementById('bf-title').value=b.title||'';
+  document.getElementById('bf-author').value=b.author||'';
+  document.getElementById('bf-cat').value=b.category||'';
+  document.getElementById('bf-isbn').value=b.isbn||'';
+  document.getElementById('bf-publisher').value=b.publisher||'';
+  document.getElementById('bf-year').value=b.year||'';
+  document.getElementById('bf-pages').value=b.pages||'';
+  document.getElementById('bf-total').value=b.total||'';
+  document.getElementById('bf-avail').value=b.available||'';
+  document.getElementById('bf-shelf').value=b.shelf||'';
+  document.getElementById('bf-desc').value=b.description||'';
+  document.getElementById('bf-color').value=b.cover_color||'#1a3a5c';
+  document.getElementById('colorSwatch').style.background=b.cover_color||'#1a3a5c';
+  document.getElementById('bf-avail-group').style.display='';
+  document.getElementById('tab-abooks').scrollIntoView({behavior:'smooth'});
+}
+function resetBookForm(){
+  document.getElementById('bookFormH').textContent='➕ Add New Book';
+  document.getElementById('bf-id').value='';
+  document.getElementById('bf-avail-group').style.display='none';
+  ['bf-title','bf-author','bf-isbn','bf-publisher','bf-year','bf-pages','bf-total','bf-avail','bf-shelf','bf-desc'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('bf-cat').value='';
+  document.getElementById('bf-color').value='#1a3a5c';
+  document.getElementById('colorSwatch').style.background='#1a3a5c';
+}
+
+/* ─── ADMIN BORROWS ─── */
+function renderAdminBorrows(){
+  const q  =(document.getElementById('aborrowQ')?.value||'').toLowerCase();
+  const st  = document.getElementById('aborrowStatus')?.value||'';
+  const list=BORROWS.filter(b=>{
+    const mq=!q||(b.student_name||'').toLowerCase().includes(q)||(b.student_id||'').toLowerCase().includes(q)||(b.book_title||'').toLowerCase().includes(q);
+    const ms=!st||b.status===st;
+    return mq&&ms;
+  });
+  document.getElementById('aborrowCount').textContent=`(${list.length} records)`;
+  document.getElementById('adminBorrowsTbody').innerHTML=list.length?list.map((b,i)=>`<tr>
+    <td>${i+1}</td>
+    <td><div class="td-primary" style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${b.book_title||''}">${b.book_title||'—'}</div><div style="font-size:.75rem;color:var(--muted)">${b.shelf?'📍 '+b.shelf:''}</div></td>
+    <td><div style="font-weight:600">${b.student_name}</div><span class="td-mono">${b.student_id}</span></td>
+    <td style="font-size:.8rem">${b.department||'—'}</td>
+    <td style="font-size:.8rem">${b.email}<br>${b.phone||''}</td>
+    <td style="font-size:.82rem">${b.borrow_date}</td>
+    <td style="font-size:.82rem">${b.due_date}</td>
+    <td style="font-size:.82rem">${b.return_date||'—'}</td>
+    <td style="font-size:.78rem;max-width:110px;word-break:break-word">${b.notes||'—'}</td>
+    <td>${b.fine>0?`<span style="color:var(--danger);font-weight:700">₹${b.fine}</span>`:'—'}</td>
+    <td><span class="badge badge-${b.status}">${b.status}</span></td>
+    <td class="td-actions">
+      <button class="act-btn act-edit" onclick="openEditBorrow(${b.id})">✏️</button>
+      <button class="act-btn act-del" onclick="confirmDel('borrow',${b.id})">🗑️</button>
+    </td>
+  </tr>`).join(''):`<tr><td colspan="12" class="tbl-empty">No borrow records found.</td></tr>`;
+}
+
+function openEditBorrow(id){
+  const b=BORROWS.find(x=>x.id===id);
+  if(!b)return;
+  document.getElementById('eb-id').value=b.id;
+  document.getElementById('eb-status').value=b.status||'pending';
+  document.getElementById('eb-retdate').value=b.return_date||'';
+  document.getElementById('eb-fine').value=b.fine||0;
+  document.getElementById('eb-notes').value=b.notes||'';
+  openOverlay('editBorrowOverlay');
+}
+async function saveEditBorrow(){
+  const id=parseInt(val('eb-id'));
+  const r=await api(`/api/borrows/${id}`,'PUT',{status:val('eb-status'),return_date:val('eb-retdate'),fine:parseFloat(val('eb-fine'))||0,notes:val('eb-notes')});
+  if(r.ok){ closeOverlay('editBorrowOverlay'); toast('✅ Borrow record updated!','ok'); await refresh(); renderAdminBorrows(); }
+  else toast('Failed to update.','err');
+}
+
+/* ─── ADMIN MEMBERS ─── */
+function renderAdminMembers(){
+  const q  =(document.getElementById('amemberQ')?.value||'').toLowerCase();
+  const st  =document.getElementById('amemberStatus')?.value||'';
+  const list=MEMBERS.filter(m=>{
+    const mq=!q||(m.name||'').toLowerCase().includes(q)||(m.student_id||'').toLowerCase().includes(q)||(m.department||'').toLowerCase().includes(q);
+    const ms=!st||m.status===st;
+    return mq&&ms;
+  });
+  document.getElementById('amemberCount').textContent=`(${list.length} members)`;
+  document.getElementById('adminMembersTbody').innerHTML=list.length?list.map((m,i)=>`<tr>
+    <td>${i+1}</td>
+    <td>
+      <div class="mem-info">
+        <div class="mem-avatar">${(m.name||'?')[0].toUpperCase()}</div>
+        <div><div class="mem-name">${m.name}</div><div class="mem-dept">${m.department||''}</div></div>
+      </div>
+    </td>
+    <td><span class="td-mono">${m.student_id}</span></td>
+    <td style="font-size:.83rem">${m.department||'—'}</td>
+    <td style="font-size:.83rem">${m.email}</td>
+    <td style="font-size:.83rem">${m.phone||'—'}</td>
+    <td style="font-size:.82rem">${m.join_date||'—'}</td>
+    <td><span class="badge badge-${m.status==='active'?'active':'inactive'}">${m.status}</span></td>
+    <td class="td-actions">
+      <button class="act-btn act-edit" onclick="openEditMember(${m.id})">✏️ Edit</button>
+      <button class="act-btn act-del" onclick="confirmDel('member',${m.id},'${escQ(m.name)}')">🗑️ Del</button>
+    </td>
+  </tr>`).join(''):`<tr><td colspan="9" class="tbl-empty">No members found.</td></tr>`;
+}
+function openEditMember(id){
+  const m=MEMBERS.find(x=>x.id===id);
+  if(!m)return;
+  document.getElementById('em-id').value=m.id;
+  document.getElementById('em-name').value=m.name||'';
+  document.getElementById('em-email').value=m.email||'';
+  document.getElementById('em-phone').value=m.phone||'';
+  document.getElementById('em-dept').value=m.department||'';
+  document.getElementById('em-status').value=m.status||'active';
+  openOverlay('editMemberOverlay');
+}
+async function saveEditMember(){
+  const id=parseInt(val('em-id'));
+  const r=await api(`/api/members/${id}`,'PUT',{name:val('em-name'),email:val('em-email'),phone:val('em-phone'),department:val('em-dept'),status:val('em-status')});
+  if(r.ok){ closeOverlay('editMemberOverlay'); toast('✅ Member updated!','ok'); await refresh(); renderAdminMembers(); }
+  else toast('Failed to update member.','err');
+}
+
+/* ─── DELETE CONFIRM ─── */
+let _pendingDel=null;
+function confirmDel(type,id,label=''){
+  const labels={book:`"${label}" will be removed from the catalog permanently.`,borrow:'This borrow record will be permanently deleted and book availability will be updated.',member:`Member "${label}" will be removed from the system permanently.`};
+  document.getElementById('conf-ico').textContent=type==='book'?'🗑️':type==='borrow'?'📋':'🎓';
+  document.getElementById('conf-title').textContent=`Delete ${type.charAt(0).toUpperCase()+type.slice(1)}?`;
+  document.getElementById('conf-msg').textContent=labels[type]||'This action cannot be undone.';
+  _pendingDel=async()=>{
+    let r;
+    if(type==='book') r=await api(`/api/books/${id}`,'DELETE');
+    else if(type==='borrow') r=await api(`/api/borrows/${id}`,'DELETE');
+    else if(type==='member') r=await api(`/api/members/${id}`,'DELETE');
+    if(r&&r.ok){ toast(`✅ ${type.charAt(0).toUpperCase()+type.slice(1)} deleted.`,'ok'); await refresh(); renderAdminBooks(); renderAdminBorrows(); renderAdminMembers(); renderDash(); }
+    else toast('Deletion failed.','err');
+  };
+  document.getElementById('conf-ok-btn').onclick=()=>{ closeOverlay('confirmOverlay'); _pendingDel&&_pendingDel(); };
+  openOverlay('confirmOverlay');
+}
+
+/* ─── OVERLAY HELPERS ─── */
+function openOverlay(id){ document.getElementById(id).classList.add('show'); document.body.style.overflow='hidden'; }
+function closeOverlay(id){ document.getElementById(id).classList.remove('show'); document.body.style.overflow=''; }
+document.addEventListener('click',e=>{
+  ['borrowOverlay','editBorrowOverlay','editMemberOverlay','bookDetailOverlay','loginOverlay','confirmOverlay'].forEach(id=>{
+    const el=document.getElementById(id);
+    if(e.target===el) closeOverlay(id);
+  });
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    ['borrowOverlay','editBorrowOverlay','editMemberOverlay','bookDetailOverlay','confirmOverlay'].forEach(closeOverlay);
+  }
+});
+
+/* ─── TOAST ─── */
+function toast(msg,type='ok'){
+  const icons={ok:'✅',err:'❌',info:'ℹ️'};
+  const t=document.createElement('div');
+  t.className=`toast t-${type}`;
+  t.innerHTML=`<span class="toast-ico">${icons[type]||'ℹ️'}</span><span>${msg}</span>`;
+  document.getElementById('toastWrap').appendChild(t);
+  setTimeout(()=>{ t.style.transition='all .35s'; t.style.opacity='0'; t.style.transform='translateX(110%)'; setTimeout(()=>t.remove(),400); },3800);
+}
+
+/* ─── NAV HELPERS ─── */
+function goTo(id){ const el=document.getElementById(id); if(el) el.scrollIntoView({behavior:'smooth',block:'start'}); }
+function toggleDrawer(){ document.getElementById('hamburger').classList.toggle('open'); document.getElementById('mobDrawer').classList.toggle('open'); }
+function goMob(id){ toggleDrawer(); if(id) setTimeout(()=>goTo(id),280); }
+
+/* ─── DATE DEFAULTS ─── */
+function setDates(){
+  const today=new Date().toISOString().slice(0,10);
+  const f14=new Date(Date.now()+14*864e5).toISOString().slice(0,10);
+  const bd=document.getElementById('b-bdate');
+  const rd=document.getElementById('b-rdate');
+  if(bd){ bd.value=today; bd.min=today; }
+  if(rd){ rd.value=f14; rd.min=today; }
+}
+
+/* ─── UTILS ─── */
+function val(id){ return (document.getElementById(id)?.value||'').trim(); }
+function escQ(s){ return (s||'').replace(/'/g,"\\'").replace(/"/g,'&quot;'); }
+</script>
+</body>
+</html>
